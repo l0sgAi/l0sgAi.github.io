@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liu Jin 刘谨 — Backend &amp; Full-Stack Engineer</title>
+<meta name="description" content="Liu Jin (刘谨) — Backend / full-stack engineer working in Java and Go. NUS-ISS MTech Software Engineering. Shipped a Spring Boot platform for ~1,000 users and a deployed Go community backend.">
+<meta name="author" content="Liu Jin">
+<link rel="canonical" href="https://l0sgai.github.io/resume/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Liu Jin 刘谨 — Backend &amp; Full-Stack Engineer">
+<meta property="og:description" content="Java &amp; Go backend engineer. NUS-ISS MTech SE. Shanghai AI Laboratory intern. Builder of Qubar and ai-chat-demo.">
+<meta property="og:image" content="https://l0sgai.github.io/resume/assets/avatar.jpg">
+<meta name="theme-color" content="#1E6B4F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231E6B4F'/><text y='70' x='50' text-anchor='middle' font-size='56' font-family='Georgia,serif' fill='%23fff'>L</text></svg>">
+
+<style>
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root{
+  --bg:#FAFAF8;
+  --bg-alt:#F2F3EF;
+  --surface:#FFFFFF;
+  --border:#E4E6E1;
+  --border-strong:#D2D6CF;
+  --text:#20242A;
+  --muted:#5D6670;
+  --faint:#8B939B;
+  --accent:#1E6B4F;
+  --accent-hover:#175540;
+  --accent-soft:#E9F2ED;
+  --accent-line:#C4DDD1;
+  --shadow:0 1px 2px rgba(20,30,25,.05), 0 8px 24px -12px rgba(20,30,25,.14);
+  --shadow-lift:0 2px 4px rgba(20,30,25,.06), 0 18px 40px -18px rgba(20,30,25,.22);
+  --radius:14px;
+  --maxw:1080px;
+
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",
+         "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#0D1310;
+  --bg-alt:#121A16;
+  --surface:#141D19;
+  --border:#243029;
+  --border-strong:#314137;
+  --text:#E7EDE9;
+  --muted:#96A69D;
+  --faint:#74847B;
+  --accent:#4ADE9B;
+  --accent-hover:#6BE9B0;
+  --accent-soft:#16241D;
+  --accent-line:#2A4638;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.45), 0 18px 40px -18px rgba(0,0,0,.75);
+}
+
+/* ============================================================
+   Bilingual switching — pure CSS, content is always in the DOM
+   ============================================================ */
+html[data-lang="en"] [lang="zh"]{display:none !important;}
+html[data-lang="zh"] [lang="en"]{display:none !important;}
+html[data-lang="zh"]{--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",
+                     "Microsoft YaHei","Inter","Segoe UI",sans-serif;}
+html[data-lang="zh"] body{letter-spacing:.005em;}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{color:var(--accent-hover);}
+h1,h2,h3,h4{margin:0;line-height:1.25;letter-spacing:-.018em;font-weight:650;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.6) blur(14px);
+  -webkit-backdrop-filter:saturate(1.6) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .25s;
+}
+.nav.stuck{border-bottom-color:var(--border);}
+.nav-in{display:flex;align-items:center;gap:20px;height:62px;
+        max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+.mark{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;
+      color:var(--text);font-size:15px;white-space:nowrap;}
+.mark-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;
+          box-shadow:0 0 0 3px var(--accent-soft);}
+.nav-links{display:flex;gap:2px;margin-left:auto;}
+.nav-links a{
+  color:var(--muted);font-size:13.5px;font-weight:500;padding:7px 11px;border-radius:8px;
+  transition:color .18s,background .18s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--text);background:var(--bg-alt);}
+.nav-links a.active{color:var(--accent);background:var(--accent-soft);}
+.nav-tools{display:flex;gap:7px;margin-left:8px;}
+.tgl{
+  font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  height:32px;min-width:32px;padding:0 10px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:color .18s,border-color .18s,background .18s;
+}
+.tgl:hover{color:var(--accent);border-color:var(--accent-line);}
+.tgl svg{width:15px;height:15px;}
+:root[data-theme="light"] .ico-sun{display:none;}
+:root[data-theme="dark"]  .ico-moon{display:none;}
+@media(max-width:860px){.nav-links{display:none;} .nav-in{gap:12px;} .nav-tools{margin-left:auto;}}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+section{padding:74px 0;border-top:1px solid var(--border);}
+section:first-of-type{border-top:0;}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:32px;flex-wrap:wrap;}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;
+         font-weight:600;padding-top:4px;}
+.sec-head h2{font-size:clamp(23px,3.4vw,30px);}
+.sec-note{color:var(--faint);font-size:13.5px;margin-left:auto;}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;overflow:hidden;padding:76px 0 66px;border-top:0;}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(760px 420px at 12% -10%, var(--accent-soft), transparent 68%),
+    radial-gradient(620px 380px at 92% 4%, color-mix(in srgb,var(--accent-soft) 70%,transparent), transparent 66%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(to bottom, #000 0%, transparent 72%);
+  mask-image:linear-gradient(to bottom, #000 0%, transparent 72%);
+}
+.hero .wrap{position:relative;z-index:1;}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:52px;align-items:start;}
+
+.avail{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  color:var(--accent);background:var(--surface);border:1px solid var(--accent-line);
+  padding:5px 13px 5px 10px;border-radius:999px;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);position:relative;flex:none;}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;
+              border:1.5px solid var(--accent);opacity:.45;animation:pulse 2.4s ease-out infinite;}
+@keyframes pulse{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+
+.hero h1{font-size:clamp(38px,6.4vw,60px);letter-spacing:-.035em;font-weight:700;margin-bottom:4px;}
+.hero h1 .zh-name{font-size:.62em;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-left:12px;}
+.role{font-size:clamp(17px,2.4vw,21px);color:var(--text);font-weight:550;margin-bottom:6px;}
+.role em{font-style:normal;color:var(--accent);}
+.meta-line{color:var(--muted);font-size:14.5px;margin-bottom:22px;}
+.meta-line span+span::before{content:"·";margin:0 9px;color:var(--border-strong);}
+.lede{font-size:16.5px;color:var(--muted);max-width:60ch;margin-bottom:28px;}
+.lede strong{color:var(--text);font-weight:600;}
+
+.cta{display:flex;flex-wrap:wrap;gap:10px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
+  padding:10px 17px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);transition:all .18s;box-shadow:var(--shadow);
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-lift);color:var(--text);
+           border-color:var(--border-strong);}
+.btn svg{width:16px;height:16px;flex:none;}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff;}
+:root[data-theme="dark"] .btn-primary{color:#07130E;}
+:root[data-theme="dark"] .btn-primary:hover{color:#07130E;}
+
+.portrait{position:relative;width:212px;flex:none;}
+.portrait img{
+  width:212px;height:264px;object-fit:cover;object-position:center 18%;
+  border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow-lift);
+}
+.portrait::before{
+  content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:16px;z-index:-1;
+  border:1.5px solid var(--accent-line);
+}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:34px;}
+  .portrait{order:-1;width:132px;}
+  .portrait img{width:132px;height:162px;}
+  .portrait::before{inset:10px -10px -10px 10px;}
+}
+
+/* ============================================================
+   Stat strip
+   ============================================================ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;
+       background:var(--border);border:1px solid var(--border);border-radius:var(--radius);
+       overflow:hidden;box-shadow:var(--shadow);}
+.stat{background:var(--surface);padding:20px 22px;}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--accent);
+        font-variant-numeric:tabular-nums;line-height:1.2;}
+.stat small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+/* ============================================================
+   Cards / chips
+   ============================================================ */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      padding:24px 26px;box-shadow:var(--shadow);}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:-.01em;color:var(--muted);
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:6px;padding:3px 8px;
+  white-space:nowrap;
+}
+.chip-a{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line);}
+
+/* Skills */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media(max-width:760px){.skill-grid{grid-template-columns:1fr;}}
+.skill-card h3{font-size:14px;display:flex;align-items:center;gap:9px;margin-bottom:6px;}
+.skill-card h3 i{width:26px;height:26px;border-radius:7px;background:var(--accent-soft);
+                 color:var(--accent);display:grid;place-items:center;flex:none;}
+.skill-card h3 svg{width:14px;height:14px;}
+.skill-card p{font-size:13.5px;color:var(--muted);margin-bottom:13px;}
+.skill-card p b{color:var(--text);font-weight:600;}
+
+/* ============================================================
+   Timeline (experience)
+   ============================================================ */
+.tl{position:relative;padding-left:30px;}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1.5px;
+            background:linear-gradient(var(--accent-line),var(--border),transparent);}
+.tl-item{position:relative;margin-bottom:34px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-item::before{content:"";position:absolute;left:-30px;top:7px;width:12px;height:12px;
+                 border-radius:50%;background:var(--surface);border:2.5px solid var(--accent-line);}
+.tl-item.now::before{border-color:var(--accent);background:var(--accent);
+                     box-shadow:0 0 0 4px var(--accent-soft);}
+
+.item-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;}
+.item-top h3{font-size:17px;}
+.item-top h3 .at{color:var(--muted);font-weight:500;}
+.when{font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap;
+      letter-spacing:-.02em;}
+.subrole{font-size:14px;color:var(--muted);margin:2px 0 10px;}
+.subrole .tag{color:var(--accent);font-weight:600;}
+
+.blk{margin-top:14px;}
+.blk-label{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.045em;
+           text-transform:uppercase;margin-bottom:7px;}
+html[data-lang="zh"] .blk-label{letter-spacing:.08em;text-transform:none;font-size:12.5px;}
+.blk > p{font-size:14.5px;color:var(--muted);}
+
+.bul li{position:relative;padding-left:19px;font-size:14.5px;color:var(--muted);
+        margin-bottom:9px;line-height:1.62;}
+.bul li:last-child{margin-bottom:0;}
+.bul li::before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;
+                border-radius:50%;background:var(--accent-line);}
+.bul b{color:var(--text);font-weight:600;}
+.bul .k{color:var(--text);font-weight:650;}
+
+.impact{margin-top:14px;padding:12px 16px;background:var(--accent-soft);
+        border-left:2.5px solid var(--accent);border-radius:0 9px 9px 0;
+        font-size:14px;color:var(--text);}
+.impact b{font-weight:650;}
+
+/* ============================================================
+   Projects
+   ============================================================ */
+.proj{margin-bottom:20px;}
+.proj:last-child{margin-bottom:0;}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+          flex-wrap:wrap;margin-bottom:4px;}
+.proj-top h3{font-size:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.badge{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.03em;
+       color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);
+       padding:2px 8px;border-radius:999px;text-transform:uppercase;}
+html[data-lang="zh"] .badge{text-transform:none;}
+.links{display:flex;gap:7px;flex-wrap:wrap;}
+.lnk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;
+     color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:3px 9px;
+     background:var(--bg-alt);transition:all .18s;}
+.lnk:hover{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft);}
+.lnk svg{width:13px;height:13px;}
+.proj-sum{font-size:14.5px;color:var(--muted);margin:8px 0 12px;}
+
+/* ============================================================
+   Repos
+   ============================================================ */
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:860px){.repos{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.repos{grid-template-columns:1fr;}}
+.repo{display:block;background:var(--surface);border:1px solid var(--border);
+      border-radius:11px;padding:15px 17px;transition:all .18s;color:var(--text);}
+.repo:hover{border-color:var(--accent-line);transform:translateY(-2px);
+            box-shadow:var(--shadow-lift);color:var(--text);}
+.repo-name{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--accent);
+           margin-bottom:5px;word-break:break-all;}
+.repo-desc{font-size:12.5px;color:var(--muted);line-height:1.5;min-height:2.8em;}
+.repo-foot{display:flex;align-items:center;gap:13px;margin-top:11px;font-size:11.5px;
+           color:var(--faint);font-family:var(--mono);}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;
+     vertical-align:-1px;}
+.repo-foot svg{width:12px;height:12px;vertical-align:-2px;margin-right:3px;}
+
+/* ============================================================
+   Gaming (collapsible)
+   ============================================================ */
+.fold{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);overflow:hidden;}
+.fold > summary{
+  list-style:none;cursor:pointer;padding:20px 24px;display:flex;align-items:center;gap:14px;
+  font-weight:600;font-size:15.5px;transition:background .18s;
+}
+.fold > summary::-webkit-details-marker{display:none;}
+.fold > summary:hover{background:var(--bg-alt);}
+.fold > summary .caret{margin-left:auto;color:var(--faint);transition:transform .25s;flex:none;}
+.fold[open] > summary .caret{transform:rotate(90deg);}
+.fold > summary .caret svg{width:16px;height:16px;display:block;}
+.fold > summary .g-ico{width:32px;height:32px;border-radius:9px;background:var(--accent-soft);
+                       color:var(--accent);display:grid;place-items:center;flex:none;}
+.fold > summary .g-ico svg{width:17px;height:17px;}
+.fold > summary small{font-weight:500;color:var(--faint);font-size:12.5px;display:block;
+                      margin-top:1px;}
+.fold-body{padding:2px 24px 24px;border-top:1px solid var(--border);}
+.g-lede{font-size:14.5px;color:var(--muted);margin:18px 0 20px;max-width:75ch;}
+.g-lede b{color:var(--text);font-weight:600;}
+.g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+@media(max-width:760px){.g-grid{grid-template-columns:1fr;}}
+.g-cat{border:1px solid var(--border);border-radius:11px;padding:15px 17px;background:var(--bg-alt);}
+.g-cat h4{font-size:13.5px;display:flex;justify-content:space-between;align-items:baseline;
+          gap:10px;margin-bottom:8px;}
+.g-cat h4 .hrs{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:600;
+               white-space:nowrap;margin-left:auto;}
+.g-cat p{font-size:12.8px;color:var(--muted);line-height:1.6;}
+.g-cat p b{color:var(--text);font-weight:600;}
+.g-note{margin-top:16px;font-size:13px;color:var(--faint);}
+
+/* ============================================================
+   About
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start;}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr;}}
+.traits li{position:relative;padding-left:26px;font-size:14.5px;color:var(--muted);
+           margin-bottom:13px;}
+.traits li:last-child{margin-bottom:0;}
+.traits li b{color:var(--text);font-weight:650;}
+.traits li::before{
+  content:"";position:absolute;left:0;top:.44em;width:15px;height:15px;border-radius:5px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+}
+.traits li::after{
+  content:"";position:absolute;left:4.5px;top:.72em;width:6px;height:3px;
+  border-left:1.6px solid var(--accent);border-bottom:1.6px solid var(--accent);
+  transform:rotate(-45deg);
+}
+.edu-item{padding:14px 0;border-bottom:1px solid var(--border);}
+.edu-item:first-child{padding-top:0;}
+.edu-item:last-child{border-bottom:0;padding-bottom:0;}
+.edu-item h4{font-size:14.5px;margin-bottom:2px;}
+.edu-item .when{display:block;margin-bottom:4px;}
+.edu-item p{font-size:13px;color:var(--muted);}
+
+/* ============================================================
+   Contact / footer
+   ============================================================ */
+.contact{background:var(--bg-alt);}
+.contact-in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+@media(max-width:820px){.contact-in{grid-template-columns:1fr;gap:28px;}}
+.contact h2{font-size:clamp(24px,3.6vw,32px);margin-bottom:10px;}
+.contact p{color:var(--muted);font-size:15px;max-width:44ch;}
+.contact-list{display:grid;gap:9px;}
+.crow{display:flex;align-items:center;gap:13px;background:var(--surface);
+      border:1px solid var(--border);border-radius:11px;padding:12px 16px;
+      transition:all .18s;color:var(--text);}
+.crow:hover{border-color:var(--accent-line);transform:translateX(3px);color:var(--text);}
+.crow i{width:32px;height:32px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+        display:grid;place-items:center;flex:none;}
+.crow i svg{width:16px;height:16px;}
+.crow .txt{flex:1;min-width:0;}
+.crow .lbl{font-size:11.5px;color:var(--faint);display:block;text-transform:uppercase;
+           letter-spacing:.06em;font-weight:600;}
+html[data-lang="zh"] .crow .lbl{text-transform:none;letter-spacing:.05em;}
+.crow em{font-style:normal;font-size:14px;font-weight:550;word-break:break-all;display:block;
+         text-transform:none;letter-spacing:normal;}
+
+footer{border-top:1px solid var(--border);padding:26px 0;}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+         font-size:13px;color:var(--faint);}
+
+/* ============================================================
+   Reveal
+   ============================================================ */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .rv{opacity:1;transform:none;transition:none;}
+  .pulse::after{animation:none;}
+}
+
+/* ============================================================
+   Print
+   ============================================================ */
+@media print{
+  .nav,.cta,footer,.hero::before,.hero::after,.fold > summary .caret{display:none;}
+  body{background:#fff;color:#000;font-size:10.5pt;}
+  section{padding:14pt 0;border-top:1px solid #ccc;break-inside:avoid;}
+  .card,.repo,.fold{box-shadow:none;border-color:#ddd;}
+  .tl-item,.proj,.g-cat{break-inside:avoid;}
+  a{color:#000;}
+  .hero{padding:0 0 14pt;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════ NAV ══════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="#top"><span class="mark-dot"></span><span lang="en">Liu&nbsp;Jin</span><span lang="zh">刘谨</span></a>
+    <div class="nav-links">
+      <a href="#skills"><span lang="en">Skills</span><span lang="zh">技能</span></a>
+      <a href="#experience"><span lang="en">Experience</span><span lang="zh">经历</span></a>
+      <a href="#projects"><span lang="en">Projects</span><span lang="zh">项目</span></a>
+      <a href="#opensource"><span lang="en">Open Source</span><span lang="zh">开源</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="zh">关于</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="zh">联系</span></a>
+    </div>
+    <div class="nav-tools">
+      <button class="tgl" id="langBtn" type="button" aria-label="Switch language / 切换语言">
+        <span lang="en">中文</span><span lang="zh">EN</span>
+      </button>
+      <button class="tgl" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════ HERO ══════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="avail">
+          <span class="pulse"></span>
+          <span lang="en">Open to backend / full-stack roles</span>
+          <span lang="zh">开放服务端 / 全栈开发机会</span>
+        </div>
+
+        <h1>
+          <span lang="en">Liu Jin<span class="zh-name">刘谨</span></span>
+          <span lang="zh">刘谨<span class="zh-name">Liu Jin</span></span>
+        </h1>
+
+        <p class="role">
+          <span lang="en">Backend &amp; Full-Stack Engineer <em>· Java &amp; Go</em></span>
+          <span lang="zh">服务端 / Web 全栈开发 <em>· Java &amp; Go</em></span>
+        </p>
+
+        <p class="meta-line">
+          <span lang="en">Singapore</span><span lang="zh">新加坡</span>
+          <span lang="en">NUS-ISS · MTech Software Engineering</span>
+          <span lang="zh">新加坡国立大学 NUS-ISS · 软件工程技术硕士</span>
+        </p>
+
+        <p class="lede" lang="en">
+          I build backend systems that hold up under real traffic and real deadlines. At
+          <strong>Shanghai AI Laboratory</strong> I owned about 80% of a staff platform now serving
+          <strong>~1,000 employees</strong>, delivered from zero in one month. On my own time I wrote
+          <strong>Qubar</strong>, a deployed Go community backend where every high-frequency write
+          funnels through one Redis-atomic → Kafka-aggregated → batch-persisted path. Comfortable
+          across PostgreSQL, Redis, Elasticsearch, messaging and LLM agent pipelines.
+        </p>
+        <p class="lede" lang="zh">
+          我做的是能扛住真实流量和真实排期的后端系统。在<strong>上海人工智能实验室</strong>，我承担了一套面向
+          <strong>约 1000 名员工</strong>的内部平台约 80% 的后端设计与实现，并在<strong>一个月内</strong>从 0 完成一期上线。
+          业余时间独立写了 <strong>Qubar</strong> —— 一个已部署上线的 Go 兴趣社区服务端，所有高频写入统一收敛为
+          「Redis 原子操作 → MQ 聚合 → 批量落库」。熟悉 PostgreSQL、Redis、Elasticsearch、消息队列与大模型 Agent 链路。
+        </p>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+            <span lang="en">See the work</span><span lang="zh">查看项目</span>
+          </a>
+          <a class="btn" href="https://github.com/l0sgAi" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            github.com/l0sgAi
+          </a>
+          <a class="btn" href="assets/Liu_Jin_Resume_EN.pdf" target="_blank" rel="noopener" lang="en">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Résumé (PDF)
+          </a>
+          <a class="btn" href="assets/LiuJin_Resume_ZH.pdf" target="_blank" rel="noopener" lang="zh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            简历 PDF
+          </a>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <img src="assets/avatar.jpg" alt="Liu Jin" width="212" height="264">
+      </figure>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <b>~1,000</b>
+        <small><span lang="en">employees served by the platform in production</span><span lang="zh">平台线上服务的员工规模</span></small>
+      </div>
+      <div class="stat">
+        <b>80%</b>
+        <small><span lang="en">of the backend design &amp; implementation, owned</span><span lang="zh">后端设计与实现的个人承担比例</span></small>
+      </div>
+      <div class="stat">
+        <b>20+ / 13</b>
+        <small><span lang="en">tables and business modules delivered from zero</span><span lang="zh">从 0 交付的数据表与业务模块</span></small>
+      </div>
+      <div class="stat">
+        <b>1 <span lang="en">month</span><span lang="zh">个月</span></b>
+        <small><span lang="en">from empty repo to a live company-wide campaign</span><span lang="zh">从空仓库到全公司活动上线</span></small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════ SKILLS ══════════════════════════════════ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">01</span>
+      <h2><span lang="en">Technical Skills</span><span lang="zh">专业技能</span></h2>
+      <span class="sec-note"><span lang="en">Only what I have actually shipped with</span><span lang="zh">只列真正在项目中用过的</span></span>
+    </div>
+
+    <div class="skill-grid">
+      <article class="card skill-card rv">
+        <h3>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></i>
+          <span lang="en">Languages &amp; Frameworks</span><span lang="zh">语言与框架</span>
+        </h3>
+        <p lang="en"><b>Java</b> — collections, concurrency and the design patterns that matter, with day-to-day
+          Spring ecosystem work. <b>Go</b> for web services on Hertz/Gin. Domain-driven design, layered
+          architecture and API design as the default way I structure a service.</p>
+        <p lang="zh"><b>Java</b> 熟悉集合、并发与常用设计模式，熟练使用 Spring 生态；<b>Go</b> 用于 Hertz/Gin
+          Web 服务开发。习惯以领域驱动设计与分层架构组织代码，重视 API 设计与可测试性。</p>
+        <div class="chips">
+          <span class="chip chip-a">Java 17 / 21</span><span class="chip chip-a">Go</span>
+          <span class="chip">Spring Boot</span><span class="chip">Spring MVC</span>
+          <span class="chip">Spring Cloud</span><span class="chip">MyBatis</span>
+          <span class="chip">Hertz</span><span class="chip">Gin</span>
+          <span class="chip">DDD / COLA</span><span class="chip">Sa-Token</span>
+        </div>
+      </article>
+
+      <article class="card skill-card rv">
+        <h3>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></i>
+          <span lang="en">Data &amp; Middleware</span><span lang="zh">数据与中间件</span>
+        </h3>
+        <p lang="en">Schema design, indexing and batch-query tuning on <b>PostgreSQL</b> and <b>MySQL</b>.
+          <b>Redis</b> beyond caching — Lua atomic scripts, ZSET leaderboards, distributed locks and
+          multidimensional throttling. Search, streaming and async pipelines in production.</p>
+        <p lang="zh">具备 <b>PostgreSQL / MySQL</b> 表设计、索引与批量查询优化经验；<b>Redis</b> 不止用于缓存 ——
+          Lua 原子脚本、ZSET 榜单、分布式锁与多维限流均有落地。熟悉搜索、流式消息与异步链路。</p>
+        <div class="chips">
+          <span class="chip chip-a">PostgreSQL</span><span class="chip chip-a">Redis</span>
+          <span class="chip">MySQL</span><span class="chip">Elasticsearch</span>
+          <span class="chip">RabbitMQ</span><span class="chip">Redpanda / Kafka</span>
+          <span class="chip">Nacos</span><span class="chip">MinIO</span>
+          <span class="chip">Nginx</span><span class="chip">Redisson</span>
+        </div>
+      </article>
+
+      <article class="card skill-card rv">
+        <h3>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6v1a4 4 0 0 0 8 0v-1a3 3 0 0 0 0-6V6a4 4 0 0 0-4-4z"/><path d="M12 8v8"/></svg></i>
+          <span lang="en">AI &amp; LLM Engineering</span><span lang="zh">AI 与大模型应用</span>
+        </h3>
+        <p lang="en">Retrieval-augmented generation on vector search, streaming responses over SSE, and
+          agent pipelines built as <b>classify-then-generate</b> stages rather than one giant prompt.
+          I also work daily with coding agents and write the engineering standards that keep them honest.</p>
+        <p lang="zh">基于向量检索的 <b>RAG</b> 方案、SSE 流式输出，以及按<b>「分类器 + 生成器」</b>两阶段拆分的 Agent 管线。
+          日常使用 Claude Code、Codex 等编码智能体，并沉淀配套的 AI 工程规范与 Skill。</p>
+        <div class="chips">
+          <span class="chip chip-a">Spring AI</span><span class="chip chip-a">CloudWeGo Eino</span>
+          <span class="chip">LangChain4j</span><span class="chip">RAG</span>
+          <span class="chip">MCP</span><span class="chip">Vector Search</span>
+          <span class="chip">SSE Streaming</span><span class="chip">Claude Code</span>
+          <span class="chip">Codex</span>
+        </div>
+      </article>
+
+      <article class="card skill-card rv">
+        <h3>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i>
+          <span lang="en">Frontend &amp; Tooling</span><span lang="zh">前端与工程工具</span>
+        </h3>
+        <p lang="en">Enough frontend to ship a project end to end — I wrote and deployed the Vue 3 clients for
+          both Qubar and ai-chat-demo. Linux, Git and containerised deployment behind Cloudflare Tunnel
+          for my own live environments.</p>
+        <p lang="zh">具备端到端交付项目所需的前端能力 —— Qubar 与 ai-chat-demo 的 Vue 3 前端均由我自己开发并部署。
+          熟悉 Linux、Git 与容器化部署，个人线上环境通过 Cloudflare Tunnel 对外暴露。</p>
+        <div class="chips">
+          <span class="chip chip-a">Vue 3</span><span class="chip">TypeScript</span>
+          <span class="chip">Vite</span><span class="chip">Naive UI</span>
+          <span class="chip">Linux</span><span class="chip">Git</span>
+          <span class="chip">Maven</span><span class="chip">Docker</span>
+          <span class="chip">Cloudflare Tunnel</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ EXPERIENCE ══════════════════════════════════ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">02</span>
+      <h2><span lang="en">Experience</span><span lang="zh">实习经历</span></h2>
+    </div>
+
+    <div class="tl">
+
+      <!-- ── Shanghai AI Laboratory ── -->
+      <article class="tl-item now rv">
+        <div class="item-top">
+          <h3>
+            <span lang="en">Shanghai AI Laboratory <span class="at">· Backend Engineering Intern</span></span>
+            <span lang="zh">上海人工智能实验室 <span class="at">· 后端开发实习生</span></span>
+          </h3>
+          <span class="when">2026.04 – 2026.07 · <span lang="en">Shanghai</span><span lang="zh">上海</span></span>
+        </div>
+        <p class="subrole">
+          <span class="tag"><span lang="en">Internal attendance &amp; staff welfare platform</span><span lang="zh">内部考勤平台与工会福利系统一期</span></span>
+        </p>
+        <div class="chips">
+          <span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span>
+          <span class="chip">RabbitMQ</span><span class="chip">Nacos</span><span class="chip">Nginx</span>
+          <span class="chip">Feishu SDK</span>
+        </div>
+
+        <div class="blk">
+          <div class="blk-label"><span lang="en">Context</span><span lang="zh">项目背景</span></div>
+          <p lang="en">An internal attendance-governance and staff-welfare platform for ~1,000 employees, built
+            from scratch under a one-month deadline for a live company-wide campaign.</p>
+          <p lang="zh">从 0 到 1 建设面向约 1000 名员工的考勤治理与工会福利平台，需在一期内打通节日福利发放与飞书全链路触达，
+            并赶上全公司范围的节日活动窗口。</p>
+        </div>
+
+        <div class="blk">
+          <div class="blk-label"><span lang="en">My Role</span><span lang="zh">我的职责</span></div>
+          <ul class="bul">
+            <li lang="en"><span class="k">Architecture &amp; delivery:</span> owned approximately <b>80%</b> of the
+              backend design and implementation under mentor and product review; built a <b>COLA six-module</b>
+              system from scratch — <b>20+ tables, 13 business modules</b> — with dependency-free domain
+              modules that stay independently testable and portable.</li>
+            <li lang="zh"><span class="k">平台架构与交付：</span>在导师与产品侧评审下，基于 <b>COLA 六模块分层</b>从 0 到 1
+              搭建后端骨架，承担约 <b>80%</b> 的后端设计与实现，交付 <b>20+ 张表、13 个业务模块</b>，domain 层保持零外部依赖，
+              领域逻辑可独立测试与迁移。</li>
+
+            <li lang="en"><span class="k">Attendance violation labelling:</span> evaluated continuous
+              <b>3/5/10-day</b> and annual <b>5/10/20-day</b> thresholds — highest severity wins, continuous
+              breaches take precedence — to generate warning, notice and termination-risk labels; batch-loaded
+              <b>365 days × ~1,000 employees</b>, grouped the calculation in memory and persisted in
+              <b>500-row batches</b>, with owner-identified <b>Redis locks and Lua atomic unlocks</b> ensuring
+              single execution across instances, and Feishu cards closing the loop with line managers and HRBPs.</li>
+            <li lang="zh"><span class="k">考勤违规标签系统：</span>实现连续 <b>3/5/10 天</b>与年度累计 <b>5/10/20 天</b>双维度评估，
+              取最高等级并以连续违规优先，生成警告 / 通报 / 解约三级标签；批量加载 <b>365 天 × 约 1000 名员工</b>数据，
+              在内存中分组计算并按 <b>500 条批量</b>落库，配合<b>带持有者标识的 Redis 锁与 Lua 原子解锁</b>保证多实例单点执行，
+              最终经飞书卡片推送主管与 HRBP 形成闭环。</li>
+
+            <li lang="en"><span class="k">Expiry-driven scheduler:</span> stored trigger timestamps as
+              <b>Redis ZSET scores</b> and swept due tasks every minute, using a <b>SETNX distributed lock</b>
+              for single execution across instances — removing periodic full-table scans and database polling.</li>
+            <li lang="zh"><span class="k">福利定时发布与到期调度：</span>以 <b>Redis ZSET 的 score 存储触发时间</b>、
+              每分钟扫描到期任务，配合 <b>SETNX 分布式锁</b>保证多实例单点执行，替代数据库轮询与全表扫描。</li>
+
+            <li lang="en"><span class="k">Declarative messaging engine:</span> mapped template variables to data
+              sources through <b>JSON configuration</b> with <b>SPI-extensible resolvers</b>, covering
+              <b>nine</b> group-notification, claim-reminder and operational scenarios with
+              <b>no hard-coded templates</b> in business code.</li>
+            <li lang="zh"><span class="k">声明式消息模板引擎：</span>通过 <b>JSON 配置</b>模板变量与数据源映射，
+              变量解析器支持 <b>SPI 插件化扩展</b>，覆盖群通知、领取提醒等 <b>9 类场景</b>，
+              <b>消除业务代码中的模板硬编码</b>。</li>
+
+            <li lang="en"><span class="k">Concurrency safety &amp; engineering guardrails:</span> prevented
+              overselling with an <b>atomic conditional UPDATE</b> validated by affected-row count plus a
+              CHECK-constraint safeguard; codified diff-based save APIs, 500-row write batches and a
+              <b>ban on database access inside loops (no N+1)</b>; documented <b>13 modules, 5 code templates
+              and 2 agent skills</b> under a <b>plan–review–implement</b> workflow.</li>
+            <li lang="zh"><span class="k">并发安全与 AI 协作规范：</span>以<b>条件原子 UPDATE</b> 配合影响行数校验与
+              CHECK 约束兜底，杜绝超发；固化差分保存 API、500 条批量写入与<b>禁止循环内访问数据库（杜绝 N+1）</b>等约束；
+              沉淀 <b>13 个模块文档、5 个代码模板、2 个关键 Skill</b>，落地<b>「规划—确认—实施」</b>流程。</li>
+          </ul>
+        </div>
+
+        <p class="impact" lang="en"><b>Impact:</b> shipped phase one <b>within one month</b> for a live festival
+          campaign serving <b>~1,000 employees</b>; violation grading, labelling and manager notification are now
+          fully automated, and the documented standards cut review and rework effort across the team.</p>
+        <p class="impact" lang="zh"><b>项目成果：</b><b>1 个月内</b>完成一期上线，支撑<b>约 1000 名员工</b>的端午福利活动；
+          违规分级、标签生成与主管通知全流程自动化，沉淀的规范文档显著降低了团队的评审与返工成本。</p>
+      </article>
+
+      <!-- ── VEVOR ── -->
+      <article class="tl-item rv">
+        <div class="item-top">
+          <h3>
+            <span lang="en">VEVOR <span class="at">· Backend Development Intern</span></span>
+            <span lang="zh">VEVOR（杭州观妙科技） <span class="at">· 后端开发实习生</span></span>
+          </h3>
+          <span class="when">2026.01 – 2026.04 · <span lang="en">Hangzhou</span><span lang="zh">杭州</span></span>
+        </div>
+        <p class="subrole">
+          <span class="tag"><span lang="en">Cross-border e-commerce · Order &amp; Payment domains</span><span lang="zh">跨境电商平台 · 订单域与支付域</span></span>
+        </p>
+        <div class="chips">
+          <span class="chip">Spring Boot</span><span class="chip">Dubbo</span><span class="chip">Elasticsearch</span>
+          <span class="chip">Redis</span><span class="chip">MySQL</span><span class="chip">Apollo</span>
+          <span class="chip">Nginx</span><span class="chip">Stripe</span>
+        </div>
+
+        <div class="blk">
+          <div class="blk-label"><span lang="en">Context</span><span lang="zh">项目背景</span></div>
+          <p lang="en">Order and payment domain work on VEVOR's cross-border e-commerce platform — a live
+            storefront with third-party payment providers, offline pickup points and external logistics partners.</p>
+          <p lang="zh">负责 VEVOR 跨境电商平台订单域与支付域的开发 —— 面向真实线上独立站，
+            需对接第三方支付渠道、线下自提点与外部物流平台。</p>
+        </div>
+
+        <div class="blk">
+          <div class="blk-label"><span lang="en">My Role</span><span lang="zh">我的职责</span></div>
+          <ul class="bul">
+            <li lang="en"><span class="k">Stripe integration, region-aware:</span> migrated card payment from
+              hard-coded methods to <b>dashboard-driven configuration loaded dynamically by region</b> (keyed on
+              <code>pmcId</code>). The hard part was synchronising results after the third-party redirect —
+              solved with <b>stepped back-off polling</b> of Stripe's payment method so order status converges
+              promptly without hammering the provider.</li>
+            <li lang="zh"><span class="k">支付域 — Stripe 组件接入：</span>将原本硬编码的卡片支付，迭代为
+              <b>由 dashboard 按地区动态加载配置</b>（基于 <code>pmcId</code>）。难点在于第三方跳转后的支付结果同步 ——
+              通过<b>阶梯式轮询 Stripe payment method</b> 及时更新支付状态，兼顾时效与对第三方的调用压力。</li>
+
+            <li lang="en"><span class="k">In-store refund receipt printing:</span> designed and built the refund
+              receipt interface for offline returns at pickup points. The difficulty was
+              <b>cross-domain data assembly</b> — aggregating refund orders and amounts from the order domain with
+              line-item detail from the product domain, then negotiating field formats and print specifications
+              with both business and hardware stakeholders.</li>
+            <li lang="zh"><span class="k">订单域 — 门店退款小票打印接口：</span>针对门店线下退货场景，
+              用户将退货商品送至自提点时需打印退款收据。难点在于<b>跨领域数据组装</b> ——
+              需聚合订单域（退款单、金额）与商品域（商品明细）数据，并与业务侧、硬件侧反复协商打印字段的格式与规范。</li>
+
+            <li lang="en"><span class="k">CJ logistics order sync &amp; shipment marking:</span> built a
+              <b>daily scheduled job</b> pulling orders from the third-party CJ logistics platform into VEVOR's
+              storefront, verifying shipment status and writing <b>shipped</b> marks back to CJ. Most of the work
+              was reconciling <b>inconsistent field definitions</b> between CJ's API and the storefront's model.</li>
+            <li lang="zh"><span class="k">订单域 — CJ 平台拉单标发：</span>设计实现<b>每日定时任务</b>，
+              定时拉取第三方物流平台 CJ 的订单数据同步至 VEVOR 独立站；校验订单在独立站的发货状态，
+              对已发货订单执行<b>「标发」</b>并回传 CJ 平台。难点在于 CJ 与独立站<b>字段定义不统一</b>，
+              需大量对接沟通 API 与字段映射关系。</li>
+
+            <li lang="en"><span class="k">Pending-shipment validation (phase two):</span> extended the sync beyond
+              already-shipped orders to cover <b>pending-shipment state validation</b>, closing the full fulfilment
+              lifecycle and keeping storefront and CJ order status <b>bidirectionally consistent</b>.</li>
+            <li lang="zh"><span class="k">订单域 — 待发货订单校验与状态同步（二期）：</span>在原有已发货订单同步基础上，
+              新增<b>待发货订单的状态校验与同步</b>，覆盖订单全发货链路，
+              保证独立站与 CJ 平台订单状态的<b>双向一致性</b>。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ── Sinren ── -->
+      <article class="tl-item rv">
+        <div class="item-top">
+          <h3>
+            <span lang="en">Shanghai Sinren Information Technology <span class="at">· Backend Development Intern</span></span>
+            <span lang="zh">上海歆仁信息科技有限公司 <span class="at">· 后端开发实习生</span></span>
+          </h3>
+          <span class="when">2025.04 – 2025.07 · <span lang="en">Shanghai</span><span lang="zh">上海</span></span>
+        </div>
+        <p class="subrole">
+          <span class="tag"><span lang="en">Email file parsing module</span><span lang="zh">邮件文件解析模块</span></span>
+        </p>
+        <div class="chips">
+          <span class="chip">Spring Boot</span><span class="chip">MySQL</span>
+          <span class="chip">LangChain4j</span><span class="chip">PST / Email Parsing</span>
+        </div>
+
+        <div class="blk">
+          <div class="blk-label"><span lang="en">My Role</span><span lang="zh">我的职责</span></div>
+          <ul class="bul">
+            <li lang="en"><span class="k">Pluggable parser design:</span> built an email parser supporting multiple
+              export formats on the <b>strategy and factory patterns</b>, so a new format is a new strategy rather
+              than a change to the pipeline.</li>
+            <li lang="zh"><span class="k">可扩展解析器设计：</span>基于<b>策略模式与工厂模式</b>设计支持多种导出格式的邮件解析器，
+              新增格式只需新增策略实现，无需改动主流程，提升系统可扩展性与可维护性。</li>
+
+            <li lang="en"><span class="k">Write-path optimisation:</span> recursively collected results from the
+              <b>three-level nested structure</b> of <code>.pst</code> files and persisted them in batches, improving
+              database write performance by roughly <b>80–95%</b> over the original row-by-row approach.</li>
+            <li lang="zh"><span class="k">写入链路优化：</span>递归收集 <code>.pst</code> 文件<b>三层嵌套结构</b>的解析结果并<b>批量入库</b>，
+              相较原逐条写入方案，数据库写入性能提升约 <b>80%–95%</b>，显著提升整体处理效率。</li>
+
+            <li lang="en"><span class="k">LLM-assisted content parsing:</span> integrated large language models into
+              the pipeline through <b>LangChain4j</b> to extract structure from email bodies, and worked directly
+              with engineers and product managers through requirement delivery and bug resolution.</li>
+            <li lang="zh"><span class="k">大模型内容解析：</span>通过 <b>LangChain4j</b> 将大模型能力集成进系统，
+              用于邮件正文的结构化解析；并与其他工程师、产品经理协作完成需求开发与缺陷修复。</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ PROJECTS ══════════════════════════════════ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">03</span>
+      <h2><span lang="en">Selected Projects</span><span lang="zh">项目经历</span></h2>
+      <span class="sec-note"><span lang="en">Built solo, end to end</span><span lang="zh">均为个人独立开发，端到端交付</span></span>
+    </div>
+
+    <!-- ── Qubar ── -->
+    <article class="card proj rv">
+      <div class="proj-top">
+        <h3>
+          <span lang="en">Qubar — Interest Community</span><span lang="zh">Qubar 兴趣社区</span>
+          <span class="badge"><span lang="en">Go / Backend</span><span lang="zh">Go / 服务端</span></span>
+          <span class="badge"><span lang="en">Live</span><span lang="zh">已部署</span></span>
+        </h3>
+        <div class="links">
+          <a class="lnk" href="https://github.com/l0sgAi/qubar" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            Backend
+          </a>
+          <a class="lnk" href="https://github.com/l0sgAi/qubar-frontend" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            Frontend
+          </a>
+          <a class="lnk" href="https://qubar.site" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+            qubar.site
+          </a>
+        </div>
+      </div>
+
+      <div class="chips" style="margin-bottom:12px">
+        <span class="chip chip-a">Go</span><span class="chip">Hertz</span><span class="chip">PostgreSQL</span>
+        <span class="chip">Redis</span><span class="chip">Elasticsearch</span>
+        <span class="chip">Redpanda (Kafka)</span><span class="chip">Nacos</span>
+        <span class="chip">CloudWeGo Eino</span><span class="chip">Sa-Token</span>
+      </div>
+
+      <p class="proj-sum" lang="en">A solo-built Go community backend — communities, posts, comments, reactions,
+        recommendation feeds and trending leaderboards — deployed to a public test environment at qubar.site.</p>
+      <p class="proj-sum" lang="zh">个人独立开发的 Go 兴趣社区服务端，覆盖圈子、帖子、评论、互动、推荐与榜单模块，
+        已部署至公开测试环境 qubar.site。</p>
+
+      <div class="blk">
+        <div class="blk-label"><span lang="en">My Role</span><span lang="zh">我的职责</span></div>
+        <ul class="bul">
+          <li lang="en"><span class="k">Architecture:</span> a <b>DDD modular monolith</b> in which domain facades
+            decouple bounded contexts and framework-independent routing keeps future service extraction cheap;
+            <b>UUIDv7</b> enables stable cursor pagination, and <b>Redis multidimensional throttling</b> protects
+            verification endpoints.</li>
+          <li lang="zh"><span class="k">架构设计：</span>采用 <b>DDD 模块化单体</b>划分领域，领域间通过 <b>Facade 解耦</b>，
+            路由层保持框架无关以支持后续服务拆分；以 <b>UUIDv7 游标分页</b>保证翻页稳定，
+            并用 <b>Redis 多维限流</b>保护验证码接口。</li>
+
+          <li lang="en"><span class="k">Comment &amp; reaction read/write path:</span> a two-tier comment model where
+            the write path commits transactionally, then fans out popularity, notification and AI triggers
+            <b>asynchronously</b>; likes flip the user ZSET and counter Hash through a <b>Redis Lua atomic script</b>,
+            <b>idempotent and capacity-capped</b>; deltas aggregate in Redpanda per user-target so repeated toggles
+            <b>cancel out within the window</b> before a batch upsert. Reads support dual-order stable pagination with
+            batched ZSET state hits and miss-backfill.</li>
+          <li lang="zh"><span class="k">评论与点赞读写链路：</span>评论采用两层楼模型，写路径事务落库后
+            热度、通知、AI 触发全部<b>异步扇出</b>；点赞经 <b>Redis Lua 原子切换</b>用户点赞 ZSET 与计数 Hash，
+            <b>幂等防重且容量封顶</b>；增量事件经 Redpanda 按用户-目标聚合，<b>窗口内反复点赞正负抵消</b>后批量 upsert 落库；
+            读路径支持点赞 / 时间双序稳定分页，状态 ZSET 批量命中、miss 回源回填。</li>
+
+          <li lang="en"><span class="k">Write-behind counters &amp; trending leaderboards:</span> view, save and comment
+            counters update atomically in <b>Redis Lua</b> and publish deltas to Redpanda; consumers
+            <b>batch-upsert PostgreSQL</b> on dual time-window and message-count thresholds. Popularity accumulates in
+            the same Lua path with <b>per-post growth clamped</b>, aggregates through MQ, and syncs to Elasticsearch
+            via <b>CDC</b>; ranking uses a <b>time-decay formula</b> so historic hits cannot squat the board, and a
+            scheduled job overwrites <b>Redis ZSET snapshots</b> from ES window aggregations — so read traffic
+            never touches Elasticsearch.</li>
+          <li lang="zh"><span class="k">Write-Behind 统计与热度榜单：</span>浏览、收藏、评论计数由 <b>Redis Lua 原子更新</b>
+            并投递增量事件，消费者按<b>时间窗口与条数双阈值</b>攒批 upsert PostgreSQL；热度同样在 Lua 中累计并
+            <b>限制单帖增量上限</b>，经 MQ 聚合落库、<b>CDC 同步 Elasticsearch</b>，以<b>时间衰减公式</b>避免历史高热占榜；
+            后台任务周期性用 ES 窗口聚合<b>覆盖写 Redis ZSET 快照</b>，高并发读不直连 ES，并设计空窗口与故障兜底。</li>
+
+          <li lang="en"><span class="k">Multi-source recommendation feed:</span> interleaved followed-community,
+            global-trending, latest and <b>item-based CF</b> candidates; <b>materialised the interaction matrix offline</b>
+            into Redis-cached co-occurrence similarity, then used candidate pools plus <b>version tokens</b> for stable
+            pagination, route-level degradation and non-empty fallbacks.</li>
+          <li lang="zh"><span class="k">多路召回推荐：</span>交错合并兴趣圈子、全局热门、最新与 <b>item-based CF</b> 四路召回；
+            <b>离线物化交互矩阵</b>并计算共现余弦相似度后缓存 Redis，通过<b>候选池与版本 token</b> 保证分页稳定，
+            支持单路降级与空结果兜底。</li>
+
+          <li lang="en"><span class="k">LLM agent replies:</span> models integrated through the
+            <b>CloudWeGo Eino</b> framework, with global and community-scoped bots, keyword triggers and
+            <b>semaphore-bounded asynchronous execution</b>; a <b>two-stage classify-then-generate pipeline</b> with
+            fail-closed matching makes bot roles and trigger rules fully configurable.</li>
+          <li lang="zh"><span class="k">AI 机器人回复：</span>基于 <b>Eino 框架</b>对接模型配置，机器人分全局与圈子两级作用域，
+            关键词触发、<b>全局信号量限制并发</b>；<b>「分类器 + 生成器」两阶段管线</b>支持角色与触发条件自定义，
+            匹配失败时 fail-closed 不回复。</li>
+        </ul>
+      </div>
+
+      <p class="impact" lang="en"><b>Highlight:</b> all high-frequency writes converge on one
+        <b>Redis-atomic → MQ-aggregated → batch-persisted</b> path while reads are served from cache and ZSET
+        snapshots — write amplification contained, read and write paths isolated, with clean seams for
+        service extraction.</p>
+      <p class="impact" lang="zh"><b>项目亮点：</b>高频写入统一收敛为「<b>Redis 原子操作 → MQ 聚合 → 批量落库</b>」，
+        读路径以缓存与 ZSET 快照兜底，实现<b>写放大收敛与读写隔离</b>，并为后续服务拆分保留清晰边界。</p>
+    </article>
+
+    <!-- ── ai-chat-demo ── -->
+    <article class="card proj rv">
+      <div class="proj-top">
+        <h3>
+          <span lang="en">AI Chat — LLM Assistant Platform</span><span lang="zh">AI Chat 大模型对话平台</span>
+          <span class="badge"><span lang="en">Java / LLM</span><span lang="zh">Java / 大模型</span></span>
+          <span class="badge">★ 14</span>
+        </h3>
+        <div class="links">
+          <a class="lnk" href="https://github.com/l0sgAi/ai-chat-demo" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            Backend
+          </a>
+          <a class="lnk" href="https://github.com/l0sgAi/ai-chat-front" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            Frontend
+          </a>
+        </div>
+      </div>
+
+      <div class="chips" style="margin-bottom:12px">
+        <span class="chip chip-a">Spring Boot</span><span class="chip chip-a">Spring AI</span>
+        <span class="chip">Java 21</span><span class="chip">MySQL</span><span class="chip">MyBatis</span>
+        <span class="chip">Redis</span><span class="chip">Elasticsearch</span><span class="chip">RabbitMQ</span>
+        <span class="chip">Sa-Token</span><span class="chip">MinIO</span><span class="chip">MCP</span>
+      </div>
+
+      <p class="proj-sum" lang="en">A web-based LLM assistant covering multi-model management, streaming chat,
+        RAG knowledge-base QA, web search and multimodal image understanding.</p>
+      <p class="proj-sum" lang="zh">基于 Web 的 AI 大模型对话机器人，包含多模型管理、流式对话、RAG 知识库问答、
+        联网搜索与多模态图片理解等功能模块。</p>
+
+      <div class="blk">
+        <div class="blk-label"><span lang="en">My Role</span><span lang="zh">我的职责</span></div>
+        <ul class="bul">
+          <li lang="en"><span class="k">Streaming &amp; connection lifecycle:</span> streamed model responses over
+            <b>Reactor Flux + SSE</b> with <b>Java 21 virtual threads</b> handling conversations asynchronously;
+            wrote a <b>SseEmitterManager</b> for centralised connection registry, scheduled heartbeats, overload
+            protection and graceful client-disconnect handling — no leaked emitters.</li>
+          <li lang="zh"><span class="k">流式输出与连接生命周期：</span>基于 <b>Reactor Flux 与 SSE</b> 实现大模型响应流式输出，
+            结合 <b>Java 21 虚拟线程</b>实现异步对话处理；自研 <b>SseEmitterManager</b> 完成连接集中管理、
+            <b>定时心跳保活、过载保护与客户端断连的优雅处理</b>，避免资源泄漏。</li>
+
+          <li lang="en"><span class="k">RAG over vector search:</span> built retrieval augmentation on
+            <b>Elasticsearch vector storage</b> — the model first <b>routes the question to the right knowledge-base
+            index</b>, then a <b>RetrievalAugmentationAdvisor with a similarity threshold</b> assembles the context,
+            markedly improving answer accuracy on domain questions.</li>
+          <li lang="zh"><span class="k">基于向量检索的 RAG：</span>设计并实现基于 <b>Elasticsearch 向量存储</b>的检索增强方案：
+            先由大模型根据用户问题<b>动态路由到合适的知识库索引</b>，再构建<b>带相似度阈值的 RetrievalAugmentationAdvisor</b>
+            完成上下文增强，显著提升问答的准确性与专业性。</li>
+
+          <li lang="en"><span class="k">Async persistence &amp; embedding:</span> used <b>RabbitMQ</b> to move chat
+            persistence and document embedding off the request path — QA pairs land in Elasticsearch for full-text
+            search, while parsing (<b>POI / PDFBox</b>) and vectorisation run asynchronously, raising throughput and
+            keeping responses fast.</li>
+          <li lang="zh"><span class="k">异步持久化与向量化：</span>利用 <b>RabbitMQ</b> 将聊天消息持久化与知识库文档
+            Embedding 移出请求主链路：问答对异步写入 ES 以支持全文检索，文档解析（<b>POI / PDFBox</b>）
+            与向量化入库异步处理，提升系统吞吐能力与响应速度。</li>
+
+          <li lang="en"><span class="k">Client factory cache &amp; conversation memory:</span> reused
+            <b>ChatClient</b> instances per model-configuration ID in a <b>ConcurrentHashMap</b>, evicting precisely
+            on config change so updates take effect immediately without rebuild cost; implemented a custom
+            <b>MyBatis-backed ChatMemory</b> persisting multi-turn context to MySQL with a Redis cache layer and a
+            deliberate invalidation strategy.</li>
+          <li lang="zh"><span class="k">ChatClient 工厂缓存与对话记忆：</span>基于 <b>ConcurrentHashMap</b> 按模型配置 ID
+            复用 <b>ChatClient</b> 实例，配置变更时<b>精准淘汰</b>对应缓存，避免重复构建开销的同时保证配置实时生效；
+            自定义实现基于 <b>MyBatis 的 ChatMemory</b> 对话记忆组件，将多轮上下文持久化至 MySQL，
+            配合 Redis 缓存问答对并设计合理的失效策略。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ── Car rental ── -->
+    <article class="card proj rv">
+      <div class="proj-top">
+        <h3>
+          <span lang="en">Rent-a-Car — Vehicle Rental Platform</span><span lang="zh">租车帝 租车网</span>
+          <span class="badge"><span lang="en">Java / Spring Cloud</span><span lang="zh">Java / 微服务</span></span>
+        </h3>
+        <div class="links">
+          <a class="lnk" href="https://github.com/l0sgAi/car-rental-backend" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            Backend
+          </a>
+          <a class="lnk" href="https://github.com/l0sgAi/car-rental-front" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+            Frontend
+          </a>
+        </div>
+      </div>
+
+      <div class="chips" style="margin-bottom:12px">
+        <span class="chip chip-a">Spring Boot</span><span class="chip">Spring Cloud</span>
+        <span class="chip">Nacos</span><span class="chip">Redis</span><span class="chip">Redisson</span>
+        <span class="chip">Elasticsearch</span><span class="chip">RabbitMQ</span>
+        <span class="chip">MinIO</span><span class="chip">Spring AI</span>
+      </div>
+
+      <p class="proj-sum" lang="en">A web car-rental application covering vehicle search, booking and cancellation,
+        reviews and ratings — my undergraduate capstone, extended well past the brief.</p>
+      <p class="proj-sum" lang="zh">基于 Web 的租车应用，包含车辆检索、下单退单、评论、打分等功能模块 ——
+        本科专业综合实践项目，并在课程要求之外做了大量扩展。</p>
+
+      <div class="blk">
+        <div class="blk-label"><span lang="en">My Role</span><span lang="zh">我的职责</span></div>
+        <ul class="bul">
+          <li lang="en"><span class="k">Search &amp; caching:</span> designed the <b>Elasticsearch index structure</b>
+            and retrieval logic for vehicle search, sorting, pagination and filtering; a planned <b>Redis caching
+            strategy</b> cut vehicle-detail and comment-section response time by about <b>60%</b>.</li>
+          <li lang="zh"><span class="k">检索与缓存：</span>设计并实现合理的 <b>Elasticsearch 索引结构</b>与检索逻辑，
+            支持车辆信息的搜索、排序、分页与筛选；合理规划 <b>Redis 缓存策略</b>，
+            将车辆详情与评论区域的响应时间优化约 <b>60%</b>。</li>
+
+          <li lang="en"><span class="k">Concurrency safety:</span> applied <b>Redisson distributed locks</b> across
+            the ordering and payment-callback flow to keep rental windows concurrency-safe and prevent
+            <b>double booking and duplicate payment</b>.</li>
+          <li lang="zh"><span class="k">并发安全：</span>采用 <b>Redisson</b> 在下单及支付回调流程中实现分布式锁，
+            确保车辆租赁时段的<b>并发安全</b>，避免<b>重复预订与重复支付</b>。</li>
+
+          <li lang="en"><span class="k">Reactions &amp; async decoupling:</span> implemented likes on
+            <b>Redis Set as the primary store</b> for consistency at high read/write rates, and used
+            <b>RabbitMQ delayed queues</b> for order-timeout handling and to move slow tasks off the request path.</li>
+          <li lang="zh"><span class="k">点赞与异步解耦：</span>基于 <b>Redis Set</b> 实现点赞功能并以 Redis 作为主存储，
+            确保高读写下的一致性与性能；利用 <b>RabbitMQ 延迟队列</b>完成订单超时处理，
+            并将耗时任务异步化，提升系统稳定性与吞吐。</li>
+
+          <li lang="en"><span class="k">AI assistant:</span> integrated <b>Spring AI</b> with <b>RAG and MCP</b>
+            patterns to add an intelligent QA assistant over the vehicle catalogue.</li>
+          <li lang="zh"><span class="k">AI 助手：</span>集成 <b>Spring AI</b>，结合 <b>RAG 与 MCP</b> 模式实现车辆信息的
+            智能问答助手，提升用户检索效率。</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ OPEN SOURCE ══════════════════════════════════ -->
+<section id="opensource">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">04</span>
+      <h2><span lang="en">Open Source</span><span lang="zh">开源仓库</span></h2>
+      <span class="sec-note">
+        <a href="https://github.com/l0sgAi?tab=repositories" target="_blank" rel="noopener">
+          <span lang="en">21 public repositories on GitHub →</span><span lang="zh">GitHub 上共 21 个公开仓库 →</span>
+        </a>
+      </span>
+    </div>
+
+    <div class="repos">
+      <a class="repo rv" href="https://github.com/l0sgAi/qubar" target="_blank" rel="noopener">
+        <div class="repo-name">qubar</div>
+        <p class="repo-desc" lang="en">Modern interest-based community backend in Go, built with DDD — think Reddit / Baidu Tieba.</p>
+        <p class="repo-desc" lang="zh">基于 DDD 的现代兴趣社区服务端，Go 语言编写，形态类似 Reddit / 百度贴吧。</p>
+        <div class="repo-foot">
+          <span><i class="dot" style="background:#00ADD8"></i>Go</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>6</span>
+        </div>
+      </a>
+
+      <a class="repo rv" href="https://github.com/l0sgAi/ai-chat-demo" target="_blank" rel="noopener">
+        <div class="repo-name">ai-chat-demo</div>
+        <p class="repo-desc" lang="en">LLM chatbot platform on Spring Boot 3 + Spring AI — multi-model, RAG, streaming.</p>
+        <p class="repo-desc" lang="zh">基于 Spring Boot 3 + Spring AI 的大模型对话平台，支持多模型、RAG 与流式输出。</p>
+        <div class="repo-foot">
+          <span><i class="dot" style="background:#B07219"></i>Java</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>14</span>
+        </div>
+      </a>
+
+      <a class="repo rv" href="https://github.com/l0sgAi/GuliMall" target="_blank" rel="noopener">
+        <div class="repo-name">GuliMall</div>
+        <p class="repo-desc" lang="en">Distributed e-commerce backend, dependencies modernised to current versions.</p>
+        <p class="repo-desc" lang="zh">谷粒商城后端，项目依赖全面升级至新版，用于实践微服务与分布式方案。</p>
+        <div class="repo-foot">
+          <span><i class="dot" style="background:#B07219"></i>Java</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>8</span>
+        </div>
+      </a>
+
+      <a class="repo rv" href="https://github.com/l0sgAi/ai-chat-front" target="_blank" rel="noopener">
+        <div class="repo-name">ai-chat-front</div>
+        <p class="repo-desc" lang="en">Vue 3 + Vite client for ai-chat-demo, built on Naive UI.</p>
+        <p class="repo-desc" lang="zh">AI-CHAT-DEMO 的配套前端，Vue 3 + Vite，组件库使用 Naive UI。</p>
+        <div class="repo-foot">
+          <span><i class="dot" style="background:#41B883"></i>Vue</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>3</span>
+        </div>
+      </a>
+
+      <a class="repo rv" href="https://l0sgai.github.io/bagu/" target="_blank" rel="noopener">
+        <div class="repo-name">bagu</div>
+        <p class="repo-desc" lang="en">My own interview-prep knowledge base — notes I keep rewriting as I learn more.</p>
+        <p class="repo-desc" lang="zh">个人八股文 / 面试知识库，随着理解加深持续重写整理。</p>
+        <div class="repo-foot">
+          <span><i class="dot" style="background:#8B939B"></i>Static</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>2</span>
+        </div>
+      </a>
+
+      <a class="repo rv" href="https://github.com/l0sgAi/Cursor-PageHelper" target="_blank" rel="noopener">
+        <div class="repo-name">Cursor-PageHelper</div>
+        <p class="repo-desc" lang="en">Fork of the MyBatis pagination plugin, reworked toward deep-pagination optimisation.</p>
+        <p class="repo-desc" lang="zh">MyBatis 通用分页插件，尝试改造为支持深分页优化的版本。</p>
+        <div class="repo-foot">
+          <span><i class="dot" style="background:#B07219"></i>Java</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ GAMING ══════════════════════════════════ -->
+<section id="gaming">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">05</span>
+      <h2><span lang="en">Player &amp; Engineer</span><span lang="zh">玩家与开发者双重视角</span></h2>
+      <span class="sec-note"><span lang="en">Relevant if you build games</span><span lang="zh">面向游戏行业岗位</span></span>
+    </div>
+
+    <details class="fold rv">
+      <summary>
+        <span class="g-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="5"/></svg>
+        </span>
+        <span>
+          <span lang="en">61 titles · 4,800+ hours across platforms</span>
+          <span lang="zh">跨平台游戏经历 61 款 · 累计 4800+ 小时</span>
+          <small><span lang="en">Competitive, soulslike, JRPG, open-world, stealth — expand for the breakdown</span><span lang="zh">竞技、魂类、JRPG、开放世界、潜行 —— 展开查看分类明细</span></small>
+        </span>
+        <span class="caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+      </summary>
+
+      <div class="fold-body">
+        <p class="g-lede" lang="en">I play the way I build — long-running, systems-first. <b>1,709 hours in CS2</b> means
+          years of watching season mechanics, a skin economy and a matchmaking / anti-cheat ecosystem evolve from the
+          inside; <b>Yu-Gi-Oh! Master Duel</b> is my current daily, which is really an ongoing study of deck-building
+          metas, ladder design and gacha pity economics. That perspective is why the engineering problems behind
+          live-service games — high-concurrency read/write, season and economy systems, anti-cheat, hot updates —
+          are the ones I most want to work on.</p>
+        <p class="g-lede" lang="zh">我玩游戏的方式和我写代码的方式一致 —— 长线、重系统。<b>CS2 1709 小时</b>意味着
+          多年从内部观察赛季机制、饰品经济与匹配 / 反作弊生态的演化；当前日常主玩<b>游戏王：大师决斗</b>，
+          本质上是在长期体验卡组构筑环境、天梯设计与卡包保底经济。正因为这种视角，
+          长线运营游戏背后的工程问题 —— 高并发读写、赛季与经济系统、反作弊与热更新 —— 是我最希望投入的方向。</p>
+
+        <div class="g-grid">
+          <div class="g-cat">
+            <h4><span lang="en">Competitive multiplayer</span><span lang="zh">多人竞技</span><span class="hrs">~1,810 h</span></h4>
+            <p lang="en"><b>CS2 — 1,709 h</b>, my long-term main. Also Deadlock 57 h, Rainbow Six Siege X 25 h,
+              Star Wars Battlefront II 22 h.</p>
+            <p lang="zh"><b>CS2 1709h</b>，长期主玩的竞技射击，持续关注赛季机制、饰品经济与匹配 / 反作弊生态；
+              另有 Deadlock 57h、彩虹六号：围攻X 25h、星球大战：前线2 22h。</p>
+          </div>
+
+          <div class="g-cat">
+            <h4><span lang="en">Open world &amp; Western RPG</span><span lang="zh">开放世界 / 欧美 RPG</span><span class="hrs">~1,300 h</span></h4>
+            <p lang="en"><b>Monster Hunter series 352 h</b> (World 177 / Rise 107 / Wilds 68),
+              <b>The Witcher 3 — 235 h</b>, Fallout 4 87 h, New Vegas 84 h, Skyrim 84 h,
+              Oblivion Remastered 72 h (<b>60/60 achievements</b>), Kingdom Come 2 82 h, GTA V 70 h,
+              Black Myth: Wukong 49 h, God of War Ragnarök 67 h, Starfield 64 h.</p>
+            <p lang="zh"><b>怪物猎人系列 352h</b>（世界 177h / 崛起 107h / 荒野 68h）、<b>巫师3：狂猎 235h</b>、
+              辐射4 87h、辐射：新维加斯 84h、上古卷轴5 84h、上古卷轴4：湮灭重制版 72h（<b>全成就 60/60</b>）、
+              天国：拯救2 82h、GTA5 70h、黑神话：悟空 49h、战神：诸神黄昏 67h、Starfield 64h。</p>
+          </div>
+
+          <div class="g-cat">
+            <h4><span lang="en">JRPG &amp; card games</span><span lang="zh">日式 RPG / 卡牌</span><span class="hrs">~690 h</span></h4>
+            <p lang="en"><b>Persona series 297 h</b> (P5R 127 / P4G 87 / P3 Reload 83) — turn-based combat, daily-life
+              progression and community-driven pacing. <b>Like a Dragon series 208 h</b>, Metaphor: ReFantazio 76 h,
+              Clair Obscur: Expedition 33 42 h, <b>Yu-Gi-Oh! Master Duel 70 h</b> (current daily).</p>
+            <p lang="zh"><b>女神异闻录系列 297h</b>（P5 皇家版 127h / P4 黄金版 87h / P3 Reload 83h）——
+              熟悉回合制战斗、日常养成与社群口碑节奏；<b>如龙系列 208h</b>、暗喻幻想 76h、光与影：33 号远征队 42h、
+              <b>游戏王：大师决斗 70h</b>（当前主要在线游戏）。</p>
+          </div>
+
+          <div class="g-cat">
+            <h4><span lang="en">Soulslike &amp; high-difficulty action</span><span lang="zh">魂类 / 高难动作</span><span class="hrs">~350 h</span></h4>
+            <p lang="en"><b>Elden Ring 126 h</b>, Sekiro 37 h, Wo Long 47 h, Lords of the Fallen 39 h,
+              Lies of P 34 h, Wuchang: Fallen Feathers 31 h, God of War (2018) 40 h.</p>
+            <p lang="zh"><b>艾尔登法环 126h</b>（成就 36/42）、只狼 37h、卧龙 47h、堕落之主 39h、
+              匹诺曹的谎言 34h、明末：渊虚之羽 31h、战神(2018) 40h。</p>
+          </div>
+
+          <div class="g-cat" style="grid-column:1/-1">
+            <h4><span lang="en">Stealth · narrative · survival horror · action-adventure</span><span lang="zh">潜行 / 剧情 / 生存恐怖 / 动作冒险</span><span class="hrs">~660 h</span></h4>
+            <p lang="en">Metal Gear Solid V 56 h &amp; Snake Eater Remake 12 h; Dishonored trilogy 46 h;
+              Deathloop 25 h; Death Stranding 54 h; Judgment 38 h &amp; Lost Judgment 45 h;
+              Resident Evil series 74 h (RE4R / RE2R / RE8 / RE9); The Last of Us I &amp; II 50 h;
+              DOOM series 66 h; Ninja Gaiden 4 &amp; NG2 Black 29 h; Devil May Cry 5 20 h;
+              Uncharted collection 22 h; Indiana Jones 33 h; Batman: Arkham Knight 26 h; Just Cause 3 23 h;
+              The Evil Within 26 h; Silent Hill 2 Remake 13 h.</p>
+            <p lang="zh">合金装备5：幻痛 56h、食蛇者重置版 12h；耻辱三部曲 46h；死亡循环 25h；死亡搁浅 54h；
+              审判之逝 45h、审判之眼 38h；生化危机系列 74h（4 重制 / 2 重制 / 8 / 9：安魂曲）；
+              最后的生还者 1/2 50h；毁灭战士系列 66h；忍者龙剑传4 / NG2 Black 29h；鬼泣5 20h；
+              神秘海域合辑 22h；夺宝奇兵 33h；蝙蝠侠：阿卡姆骑士 26h；正当防卫3 23h；恶灵附身 26h；寂静岭2 重制 13h。</p>
+          </div>
+        </div>
+
+        <p class="g-note" lang="en">Hours are actual playtime records, not estimates. Achievement completion is
+          tracked for most single-player titles and available on request.</p>
+        <p class="g-note" lang="zh">以上时长均为真实游玩记录而非估算；多数单机作品的成就完成度亦有记录，可按需提供。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ ABOUT ══════════════════════════════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-num">06</span>
+      <h2><span lang="en">About &amp; Education</span><span lang="zh">自我描述与教育背景</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <article class="card rv">
+        <ul class="traits">
+          <li lang="en"><b>I learn by building.</b> Faced with an unfamiliar stack, I read the docs and the source,
+            stand up a demo, verify it by hand — then put it into a real project. That is how Go, Hertz, Eino and
+            the Redis-Lua patterns in Qubar got into my toolkit.</li>
+          <li lang="zh"><b>习惯在实践中学习。</b>面对陌生的技术栈与业务场景，我会快速阅读文档与源码，
+            搭建 Demo、亲手验证，再把所学落地到实际项目中 —— Go、Hertz、Eino 以及 Qubar 里的 Redis Lua 方案都是这样进来的。</li>
+
+          <li lang="en"><b>I dig until I find the root cause.</b> Comfortable tracing a problem down through logs,
+            stack traces and library source, layer by layer, rather than papering over the symptom.</li>
+          <li lang="zh"><b>不怕困难、肯钻研。</b>遇到疑难问题能沉下心深挖根因，具备从日志、堆栈到源码逐层排查的耐心与韧性，
+            而不是绕过症状草草了事。</li>
+
+          <li lang="en"><b>Engineering quality is not optional.</b> I care about conventions, maintainability and
+            stability, and I own every module I touch end to end — including writing the standards that keep a team
+            (and its coding agents) consistent.</li>
+          <li lang="zh"><b>重视工程质量。</b>注重代码规范、可维护性与系统稳定性，对经手的每一个模块负责到底，
+            并主动沉淀让团队（以及编码智能体）保持一致的工程规范。</li>
+
+          <li lang="en"><b>I communicate the trade-offs, not just the result.</b> Used to aligning with product,
+            frontend and algorithm colleagues, driving integration, and writing the technical docs afterwards.</li>
+          <li lang="zh"><b>沟通协作能力强。</b>能清晰表达技术方案与权衡取舍，善于与产品、前端、算法等上下游对齐需求、
+            推进联调；乐于分享，主动输出技术文档与经验总结。</li>
+
+          <li lang="en"><b>Outside work:</b> console games, rock music and film; basketball, badminton, strength
+            training and swimming keep the energy up.</li>
+          <li lang="zh"><b>兴趣爱好：</b>热爱主机电子游戏与摇滚乐，喜欢看电影；坚持运动，
+            篮球、羽毛球、力量训练与游泳均有涉猎 —— 广泛的爱好让我保持充沛精力与开阔思路。</li>
+        </ul>
+      </article>
+
+      <aside class="card rv">
+        <div class="edu-item">
+          <h4><span lang="en">National University of Singapore</span><span lang="zh">新加坡国立大学（NUS）</span></h4>
+          <span class="when">2026 – <span lang="en">Present</span><span lang="zh">至今</span></span>
+          <p lang="en"><b>MTech in Software Engineering</b>, Institute of Systems Science (NUS-ISS).<br>
+            Focus: scalable architecture, cloud-native systems, agile practice, software architecture and DevSecOps.</p>
+          <p lang="zh"><b>软件工程技术硕士（MTech SE）</b>，系统科学研究院（NUS-ISS）。<br>
+            方向：可扩展架构、云原生系统、敏捷开发实践、软件架构设计与 DevSecOps。</p>
+        </div>
+
+        <div class="edu-item">
+          <h4><span lang="en">Jiangsu University</span><span lang="zh">江苏大学</span></h4>
+          <span class="when">2022.09 – 2026.06</span>
+          <p lang="en"><b>BEng in Software Engineering.</b></p>
+          <p lang="zh"><b>软件工程 学士。</b></p>
+        </div>
+
+        <div class="edu-item">
+          <h4><span lang="en">Languages</span><span lang="zh">语言能力</span></h4>
+          <p lang="en">IELTS Overall <b>7.0</b> · CET-6 <b>565</b> · Native Mandarin, professional working English.</p>
+          <p lang="zh">雅思总分 <b>7.0</b> · 大学英语六级 <b>565</b> · 中文母语，英语可作为工作语言。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ CONTACT ══════════════════════════════════ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-in">
+      <div class="rv">
+        <h2><span lang="en">Let's talk.</span><span lang="zh">欢迎联系。</span></h2>
+        <p lang="en">I'm open to backend and full-stack roles in Singapore and remotely. If any of the above is
+          close to what your team is building, I'd be glad to walk you through the design decisions behind it.</p>
+        <p lang="zh">我正在寻找新加坡本地及远程的服务端 / 全栈开发机会。如果上面的任何一部分与贵团队正在做的事情相关，
+          我很乐意详细聊聊其中的设计决策与取舍。</p>
+      </div>
+
+      <div class="contact-list rv">
+        <a class="crow" href="mailto:losgai719@gmail.com">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></i>
+          <span class="txt">
+            <span class="lbl"><span lang="en">Email</span><span lang="zh">邮箱</span></span>
+            <em>losgai719@gmail.com</em>
+          </span>
+        </a>
+        <a class="crow" href="https://github.com/l0sgAi" target="_blank" rel="noopener">
+          <i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg></i>
+          <span class="txt">
+            <span class="lbl">GitHub</span>
+            <em>github.com/l0sgAi</em>
+          </span>
+        </a>
+        <a class="crow" href="https://juejin.cn/user/328089396327643" target="_blank" rel="noopener">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></i>
+          <span class="txt">
+            <span class="lbl"><span lang="en">Tech blog</span><span lang="zh">技术博客</span></span>
+            <em>juejin.cn/user/328089396327643</em>
+          </span>
+        </a>
+        <a class="crow" href="assets/Liu_Jin_Resume_EN.pdf" target="_blank" rel="noopener">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></i>
+          <span class="txt">
+            <span class="lbl"><span lang="en">Résumé</span><span lang="zh">简历</span></span>
+            <em><span lang="en">Download PDF (English)</span><span lang="zh">下载 PDF（中文版）</span></em>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span lang="en">© 2026 Liu Jin · Built as a single static page, no framework.</span>
+    <span lang="zh">© 2026 刘谨 · 单文件静态页面，无框架依赖。</span>
+    <span>
+      <a href="https://github.com/l0sgAi/resume" target="_blank" rel="noopener">
+        <span lang="en">Source</span><span lang="zh">源码</span>
+      </a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var LS_LANG = 'lj.lang', LS_THEME = 'lj.theme';
+
+  /* ---------- language ---------- */
+  function setLang(l) {
+    root.dataset.lang = l;
+    root.lang = (l === 'zh') ? 'zh-CN' : 'en';
+    document.title = (l === 'zh')
+      ? '刘谨 Liu Jin — 服务端 / 全栈开发工程师'
+      : 'Liu Jin 刘谨 — Backend & Full-Stack Engineer';
+    try { localStorage.setItem(LS_LANG, l); } catch (e) {}
+  }
+  var savedLang = null;
+  try { savedLang = localStorage.getItem(LS_LANG); } catch (e) {}
+  if (!savedLang) {
+    savedLang = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  setLang(savedLang);
+  document.getElementById('langBtn').addEventListener('click', function () {
+    setLang(root.dataset.lang === 'zh' ? 'en' : 'zh');
+  });
+
+  /* ---------- theme ---------- */
+  function setTheme(t) {
+    root.dataset.theme = t;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0D1310' : '#1E6B4F');
+    try { localStorage.setItem(LS_THEME, t); } catch (e) {}
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(LS_THEME); } catch (e) {}
+  if (!savedTheme) {
+    savedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  setTheme(savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ---------- sticky nav border ---------- */
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('stuck', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- reveal on scroll ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealables = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealables.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    revealables.forEach(function (el, i) {
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  /* ---------- scroll-spy ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+  if (sections.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
